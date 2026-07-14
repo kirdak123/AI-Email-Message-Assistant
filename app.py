@@ -1,4 +1,5 @@
 import streamlit as st
+from services.gemini_service import rewrite_message
 
 st.set_page_config(
     page_title="AI Email Assistant",
@@ -32,34 +33,11 @@ tone = st.selectbox(
 )
 
 if st.button("Rewrite"):
-    if message:
-        st.success("Awesome! AI integration is coming next.")
-        st.write("### Original Message")
-        st.write(message)
+    if message.strip():
+        with st.spinner("🤖 Rewriting your message..."):
+            rewritten = rewrite_message(message, tone)
 
-        st.write("### Tone")
-        st.write(tone)
-    else:
-        st.warning("Please enter a message.")
-
-if st.button("Improve Grammar"):
-    if message:
-        st.success("Awesome! AI integration is coming next.")
-        st.write("### Original Message")
-        st.write(message)
-
-        st.write("### Tone")
-        st.write(tone)
-    else:
-        st.warning("Please enter a message.")
-
-if st.button("Summarize"):
-    if message:
-        st.success("Awesome! AI integration is coming next.")
-        st.write("### Original Message")
-        st.write(message)
-
-        st.write("### Tone")
-        st.write(tone)
+        st.subheader("✨ Rewritten Message")
+        st.success(rewritten)
     else:
         st.warning("Please enter a message.")
